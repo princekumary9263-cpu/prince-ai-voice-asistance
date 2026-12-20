@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS AI</title>
+
+<style>
+body {
+  background: #020b18;
+  color: #00dfff;
+  font-family: Arial;
+  text-align: center;
+  padding: 30px 10px;
+}
+
+h1 {
+  font-size: 35px;
+  letter-spacing: 5px;
+  text-shadow: 0 0 20px #00dfff;
+}
+
+.core {
+  width: 180px;
+  height: 180px;
+  border: 4px solid #00dfff;
+  border-radius: 50%;
+  margin: 50px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 65px;
+  box-shadow: 0 0 35px #00dfff,
+              inset 0 0 30px #00dfff;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+button {
+  background: #00dfff;
+  color: #00101c;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 30px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+#status {
+  color: white;
+  margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>J.A.R.V.I.S</h1>
+<p>PERSONAL AI VOICE ASSISTANT</p>
+
+<div class="core">◉</div>
+
+<button onclick="startJarvis()">
+🎙 START JARVIS
+</button>
+
+<p id="status">SYSTEM ONLINE</p>
+
+<script>
+function startJarvis() {
+
+const status = document.getElementById("status");
+
+const SpeechRecognition =
+window.SpeechRecognition ||
+window.webkitSpeechRecognition;
+
+if (!SpeechRecognition) {
+status.innerText = "Voice not supported";
+return;
+}
+
+const recognition = new SpeechRecognition();
+
+recognition.lang = "hi-IN";
+
+status.innerText = "Listening...";
+
+recognition.onresult = function(event) {
+
+const message =
+event.results[0][0].transcript;
+
+status.innerText = "You said: " + message;
+
+const speech = new SpeechSynthesisUtterance(
+"Hello Prince Kumar. Aapne kaha " + message
+);
+
+speech.lang = "hi-IN";
+
+window.speechSynthesis.speak(speech);
+
+};
+
+recognition.onerror = function() {
+status.innerText = "Please try again";
+};
+
+recognition.start();
+
+}
+</script>
+
+</body>
+</html>
